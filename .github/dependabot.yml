@@ -1,0 +1,19 @@
+# Dependabot: one grouped PR per ecosystem for version updates and one for security
+# fixes, instead of a PR per package. cooldown waits 3 days after a release is published
+# before proposing it (supply-chain guard; security updates are not delayed).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ["/"]
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 3
+    groups:
+      actions-all:
+        applies-to: version-updates
+        patterns: ["*"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
